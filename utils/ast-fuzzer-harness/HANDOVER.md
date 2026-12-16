@@ -18,20 +18,27 @@ handover. The *oracle code itself* is separate and already in the repo (see
 
 ## What the harness is vs. what's already in the repo {#oracle-code--branches}
 
-**The oracle (the thing that detects bugs) is already merged to `master`:**
-- `src/Interpreters/QueryOracleChecker.{cpp,h}` — the in-server oracle checker.
+There are **two distinct oracle codebases** — do not confuse them:
+
+**(A) The ORIGINAL oracle — MERGED to `master`, and what the live fleet fuzzes:**
+- `src/Interpreters/QueryOracleChecker.{cpp,h}` — monolithic in-server oracle checker.
 - `src/Interpreters/executeQuery.cpp` — AST-fuzzer oracle hooks (`executeASTFuzzerQueries`,
   `ast_fuzzer_oracle` setting, the `AST_FUZZER_ORACLE_MISMATCH` / code 906 path).
 - `src/Client/BuzzHouse/Generator/QueryOracle.*` — BuzzHouse-side oracles.
-- Merged via PR #99980. The live fleet fuzzes `master`, so it exercises the master oracle.
+- Introduced by **PR #99980** (`Merge … ast-fuzzer-oracle`) and extended by ~80 follow-up
+  commits (2026-07 → 2026-12), authored mostly by Groene AI and Alexey Milovidov (plus
+  Ilya Yatsishin, Pedro Ferreira, Raúl Marín). This is the merged, maintained-on-master lineage.
 
-**Refactor in flight (NOT this harness, separate ClickHouse branches):**
-- `oracle-pinned-settings` → **PR #117187** (~58 commits over master): the extracted
-  `QueryOracles` architecture. As of handover this was **maintainer-/mac-side owned and
-  hands-off**; coordinate before touching it. Related local branches: `oracle-suite-1-framework`,
-  `-2-identities`, `-3-mutations`, `-4-complete`, `oracle-dispatch-refactor`, `oracle-registry`,
+**(B) The `QueryOracles/` REFACTOR — NOT merged (4-PR stack, in review):**
+- Extracts a modular subsystem `src/Interpreters/QueryOracles/{IOracle,OracleExec,OracleCompare,
+  OracleFixture,OracleGate,OracleRegistry,OracleSettings}.*` and rewrites `QueryOracleChecker.cpp`
+  (±2169/−704). **This subsystem is confirmed ABSENT from master.**
+- Lives on **`oracle-pinned-settings` = PR #117187**, with the stacked **#117473 / #117474 /
+  #117475** (the "4 PRs"). Maintainer-/mac-side owned and **hands-off** as of handover —
+  coordinate before touching. Related local branches: `oracle-suite-{1-framework,2-identities,
+  3-mutations,4-complete}`, `oracle-dispatch-refactor`, `oracle-registry`,
   `oracle-nondeterminism-gates`, and the original `ast-fuzzer-oracle` (+ dated backups).
-- Stacked PRs mentioned in coordination: #117473 / #117474 / #117475.
+- **If you are "taking over the oracle", (B) is almost certainly the work meant — it is unmerged.**
 
 **json_ast parser fuzzer (a different fuzzer, structure-aware protobuf→JSON-AST→SQL):**
 - `programs/local/fuzzers/json_ast_sql_execution_fuzzer.cpp` on branches
