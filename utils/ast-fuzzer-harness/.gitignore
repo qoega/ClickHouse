@@ -1,0 +1,18 @@
+# Harness run artifacts (regenerated at runtime; never commit)
+runs/
+logs/
+state/*.log
+state/*.flag
+__pycache__/
+*.pyc
+*.bak*
+# bin/<variant> are symlinks into local build dirs
+bin/release
+bin/debug
+bin/asan
+bin/asan_ubsan
+bin/ubsan
+bin/tsan
+bin/msan
+# regenerable corpus artifact
+templates/known_bugs_corpus.sql

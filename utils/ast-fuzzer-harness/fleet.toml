@@ -1,0 +1,65 @@
+# Fleet composition for tmp/fuzz_lab.
+# 16 slots total. RAM caps in bytes per instance.
+# Builds that are missing fall back to "release" at init time (with a warning).
+# CPU is held in check by users.xml setting max_threads=1; each server still
+# spawns IO/background pools but query-execution is single-threaded.
+
+# Per-server memory cap as fraction of total RAM. With 16 servers in one
+# cgroup ClickHouse's memory observer reads SHARED cgroup/system memory, so this
+# ratio is effectively a FLEET-WIDE threshold: a server rejects new allocations
+# once total system memory exceeds ratio*RAM. It must sit BELOW 1.0 so it trips
+# before the OS OOM killer does — the old 1.5 (=184 GB on 123 GB) never tripped,
+# so the box repeatedly hit global OOM and froze sshd/tailscale during runs
+# (2026-06-17). Lowered 0.8 -> 0.5 (~61 GB) on 2026-06-20 after the box still
+# OOM-rebooted (lost SSH+SSM): a single release server reached 121 GB RSS that
+# the soft tracker never caught (UNTRACKED memory) — ram_ratio only throttles
+# TRACKED allocations, so it cannot fully stop an untracked runaway.
+# Tried 0.5 (~61 GB) on 2026-06-20 but that was TOO TIGHT: the fleet's normal
+# working set (~62 GB system memory) sits above it, so every server constantly
+# returned MEMORY_LIMIT_EXCEEDED and fuzzing stalled at 0/16. Reverted to 0.8
+# (~98 GB) — the proven operating point where the fleet runs with ~25 GB
+# headroom. The catastrophic reboots were build+fleet CONCURRENCY (sanitizer
+# compilers OOMing), NOT the fleet alone — so the rule is: NEVER run a heavy
+# rebuild while the fleet is up (build only with the fleet stopped). DURABLE fix
+# for the untracked runaway still needs a user call: swap, or a kernel-enforced
+# cgroup MemoryMax on the fleet slice.
+[ram_ratio]
+release    = 0.8
+debug      = 0.8
+asan       = 0.8
+asan_ubsan = 0.8
+ubsan      = 0.8
+tsan       = 0.8
+msan       = 0.8
+
+# Per-process client-side memory cap for the fuzzer client (bytes). Independent of the server cap.
+[client_max_memory_usage]
+release    = 1073741824    # 1 GB
+debug      = 1073741824
+asan       = 2147483648    # 2 GB (sanitizer shadow)
+asan_ubsan = 2147483648
+ubsan      = 1073741824
+tsan       = 2147483648
+msan       = 2147483648
+
+# Per-build runtime env vars. Sanitizers ignore MALLOC_CONF.
+[env]
+release    = "MALLOC_CONF=junk:true,abort_conf:true"
+debug      = "MALLOC_CONF=junk:true,abort_conf:true"
+asan       = "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:abort_on_error=1:print_stacktrace=1:symbolize=1"
+asan_ubsan = "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:abort_on_error=1:print_stacktrace=1:symbolize=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
+ubsan      = "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1"
+tsan       = "TSAN_OPTIONS=halt_on_error=1:second_deadlock_stack=1:history_size=4:verbosity=3"
+msan       = "MSAN_OPTIONS=halt_on_error=1:exitcode=86:print_stats=1"
+
+# Fleet — list of build names, one per instance, 16 entries.
+# Default mix: 5 release / 3 debug / 3 asan / 1 asan_ubsan / 1 ubsan / 2 tsan / 1 msan.
+instances = [
+    "release", "release", "release",
+    "debug",   "debug",   "debug",
+    "asan",
+    "asan_ubsan",
+    "ubsan",
+    "tsan",
+    "msan",
+]

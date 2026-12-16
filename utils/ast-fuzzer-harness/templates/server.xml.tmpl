@@ -1,0 +1,76 @@
+<clickhouse>
+    <!-- Define shard/replica macros so fuzzer-created Replicated*MergeTree tables
+         using '{shard}'/'{replica}' substitutions load on restart instead of
+         aborting the whole server with NO_ELEMENTS_IN_CONFIG (Code 139 -> 722). -->
+    <macros>
+        <shard>01</shard>
+        <replica>r{{tcp_port}}</replica>
+    </macros>
+    <path>{{data_dir}}/</path>
+    <tmp_path>{{data_dir}}/tmp/</tmp_path>
+    <user_files_path>{{data_dir}}/user_files/</user_files_path>
+    <format_schema_path>{{data_dir}}/format_schemas/</format_schema_path>
+    <tcp_port>{{tcp_port}}</tcp_port>
+    <http_port>{{http_port}}</http_port>
+    <interserver_http_port>{{interserver_port}}</interserver_http_port>
+    <listen_host>127.0.0.1</listen_host>
+    <!--
+       Per-server memory cap. With 16 servers in one cgroup, ClickHouse's
+       cgroup memory observer reads the SHARED cgroup RSS (~all fuzz_lab
+       servers combined) and trips the per-server limit if it's tight.
+       So we set the ratio generously (>1.0 is fine — it just disables the
+       per-process check) and rely on per-query `max_memory_usage` (set in
+       users.xml + on the client cmdline) plus the OS OOM killer if a
+       runaway query goes wild.
+    -->
+    <max_server_memory_usage_to_ram_ratio>{{ram_ratio}}</max_server_memory_usage_to_ram_ratio>
+    <!-- 2026-09-01: the MEMORY WORKER (use_cgroup defaults true) read the SHARED cgroup
+         memory.current as this server's "resident", so every server's "(total)" hard limit compared
+         the WHOLE fleet's usage (~30 GiB) against a ~36 GiB ceiling and rejected most fuzzed queries
+         with MEMORY_LIMIT_EXCEEDED (60-99% of all exceptions), silently starving the oracles. With
+         use_cgroup=0 the worker tracks this process's own RSS and recomputes the limit as
+         (own RSS + host MemAvailable) * ram_ratio: still host-aware, but with real headroom. -->
+    <memory_worker_use_cgroup>0</memory_worker_use_cgroup>
+    <!-- Disable cgroup-based memory tracking entirely; cgroups for 16 colocated
+         servers conflate everyone's RSS and don't help us. -->
+    <logger>
+        <level>trace</level>
+        <log>{{log_dir}}/server.log</log>
+        <errorlog>{{log_dir}}/error.log</errorlog>
+        <size>104857600</size>
+        <count>2</count>
+    </logger>
+    <mark_cache_size>536870912</mark_cache_size>
+    <users_config>{{users_xml}}</users_config>
+    <!-- Standard test cluster names used by many stateless tests; all shards
+         point at this same server, which is enough for the seeds to execute
+         (mirrors CI's fuzz-server-settings.xml cluster0 idea). -->
+    <remote_servers>
+        <cluster0>
+            <shard>
+                <replica><host>127.0.0.1</host><port>{{tcp_port}}</port></replica>
+            </shard>
+        </cluster0>
+        <test_shard_localhost>
+            <shard>
+                <replica><host>127.0.0.1</host><port>{{tcp_port}}</port></replica>
+            </shard>
+        </test_shard_localhost>
+        <test_cluster_two_shards>
+            <shard>
+                <replica><host>127.0.0.1</host><port>{{tcp_port}}</port></replica>
+            </shard>
+            <shard>
+                <replica><host>127.0.0.1</host><port>{{tcp_port}}</port></replica>
+            </shard>
+        </test_cluster_two_shards>
+        <test_cluster_two_shards_localhost>
+            <shard>
+                <replica><host>localhost</host><port>{{tcp_port}}</port></replica>
+            </shard>
+            <shard>
+                <replica><host>localhost</host><port>{{tcp_port}}</port></replica>
+            </shard>
+        </test_cluster_two_shards_localhost>
+    </remote_servers>
+</clickhouse>

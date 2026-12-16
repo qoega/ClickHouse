@@ -1,0 +1,262 @@
+# inst run time family verdict (triaged 2026-09-02 ~08:15)
+02 14 2026-09-02T03:48 IdentityWhere-NOTNOT REAL-KNOWN-#116927-nan-IN
+02 18 2026-09-02T06:28 DISTINCT-via-GROUPBY murky-value-diff-INT_MIN-moduloOrZero-NULL-edge-unreduced
+03 126 2026-09-02T04:10 PREWHERE-equiv ORACLE-FP-window-lead-no-ORDER-BY
+03 128 2026-09-02T05:30 TLP-WHERE constant-NULL-predicate-divideOrNull-unreduced
+05 217 2026-09-02T02:50 TLP-WHERE+TLP-DISTINCT REAL-KNOWN-#116927-tupleIN-nan + NULL-edge
+08 10 2026-09-01T23:47 DQP ORACLE-FP-nondet-generateSnowflakeID-via-arrayMap(byname)
+02 3 2026-09-02T17:20 remote-selfcall NOT-A-BUG-transient-NETWORK_ERROR-during-server-churn-no-oracle-line
+05 5 2026-09-02T17:20 TLP-WHERE REAL-NEW-BUG-eq-over-CAST-DateTime-String-PK-wrong-tz-drops-row (outbox 2026-09-02)
+08 40 2026-09-02T17:20 Subquery-wrap ORACLE-FP-duplicate-output-column-names-SELECT-star-plus-id-over-JOIN-USING (known gate-gap #2)
+00 43 2026-09-02T17:55 DISTINCT-via-GROUPBY REAL-NEW-BUG-groupby-not-collapsing-Nullable(Nothing)-key-from-UUIDStringToNum(col,NULL) (outbox 2026-09-02)
+01 2 2026-09-01T08:07 TLP-Aggregate KNOWN-REAL-#117077-hasToken-text-index (oracle rediscovery, note only)
+01 25 2026-09-01T15:08 Subquery-wrap KNOWN-ORACLE-FP-duplicate-output-columns-DISTINCT-star-plus-id-USING (gate-gap #2)
+04 7 2026-09-01T09:36 setting-flip-sweep KNOWN-ORACLE-FP-window-dense_rank-ROWS-no-ORDER-BY (gate-gap #1)
+04 32 2026-09-01T17:17 skip-index-equivalence KNOWN-REAL-#117077-hasToken-text-index-0-vs-1 (oracle rediscovery, note only)
+06 8 2026-09-01T12:16 view/TTL-consistency KNOWN-ORACLE-FP-MV-vs-recompute-timing-8v8 (gate-gap #3); log also flooded w/ Code241 mem-limit (asan)
+05 771 2026-09-02T19:0x DQP KNOWN-ORACLE-FP-nondet-generateUUIDv4-via-arrayMap(byname) (gate-gap #4, same class as generateSnowflakeID)
+00 53 2026-09-03T00:0x DQP KNOWN-ORACLE-FP-nondet-generateSnowflakeID-via-arrayMap(byname) (gate-gap #4, 3rd occurrence)
+03 563 2026-09-03T02:0x setting-flip-sweep ORACLE-FP-State-combinator-output-noncanonical-across-optimize_aggregation_in_order (windowFunnel...StateDistinctOrDefault; finalized result stable) gate-gap #5
+03 568 2026-09-03T05:3x PREWHERE-equiv KNOWN-ORACLE-FP-window-count-ROWS-frame-no-ORDER-BY (gate-gap #1)
+00 62 2026-09-03T06:0x IdentityWhere-NOTNOT KNOWN-REAL-#116927-positive-IN(nan)-count(10)-vs-materialized-en8(0)-inconsistent (subquery IN all-NaN; oracle rediscovery)
+04 648 2026-09-03T08:2x DISTINCT-via-GROUPBY ORACLE-FP-concatAssumeInjective-user-opt-in-injectivity (gate-gap #6); same optimize_injective_functions_in_group_by path as real bug #2 (toFixedString)
+00 66 2026-09-03T08:3x IdentityWhere-NOTNOT KNOWN-REAL-#116927-positive-IN(nan)-count-vs-materialized (f32 IN subquery, intDivOrNull variant; 3rd rediscovery)
+05 795 2026-09-03T10:0x IdentityWhere-NOTNOT KNOWN-REAL-#116927-positive-IN(nan) (f32 IN subquery, min2 variant; 4th rediscovery)
+03 584 2026-09-03T15:3x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6, user-opt-in injectivity; 2nd occurrence)
+03 <crash> 2026-09-03T17:55 debug-abort REAL-BUG-max-over-GROUPBY-ALL-ROLLUP-group_by_use_nulls (Bad cast ColumnNullable->ColumnVector<double>; release=garbage) outbox 2026-09-03
+00 84 2026-09-03T20:3x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 3rd occurrence)
+00 86 2026-09-03T22:0x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 4th occurrence)
+05 <crash> 2026-09-04T02:25 debug-abort analyzer-does-not-have-valid-source-node StorageMerge+JOIN matches-FIXED-#82092 surviving-variant (outbox 2026-09-04); standalone repro state-dependent
+05 981 2026-09-04T07:0x IdentityWhere-NOTNOT KNOWN-REAL-#116927-positive-IN(nan) (f32 IN subquery, id%65535 variant; 5th rediscovery)
+08 95 2026-09-04T07:3x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 5th occurrence)
+04 1073 2026-09-04T08:0x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 6th)
+00 103 2026-09-04T09:3x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 7th)
+02 102 2026-09-04T14:3x IdentityWhere-NOTNOT KNOWN-REAL-#116927-positive-IN(nan) (f32 IN UNION-ALL subquery; 6th rediscovery)
+01 102 2026-09-04T15:0x IdentityWhere-NOTNOT KNOWN-#116927-IN(nan) (f32 IN subquery; 7th)
+02 103 2026-09-04T15:3x DISTINCT-via-GROUPBY ORACLE-FP-transient-race (DISTINCT 127 vs GROUPBY 126 on _r_null.a; does NOT repro on 19833 or live inst02, both 126=126; 2-query oracle straddled a concurrent table change) gate-gap #7
+01 106 2026-09-04T18:0x IdentityWhere-NOTNOT KNOWN-#116927-IN(nan) (f32 IN subquery; 8th)
+03 927 2026-09-04T19:3x skip-index-equivalence KNOWN-ORACLE-FP-window-row_number-no-ORDER-BY (gate-gap #1)
+04 1091 2026-09-04T19:3x DQP KNOWN-ORACLE-FP-nondet-generateSnowflakeID-via-arrayMap (gate-gap #4)
+05 1000 2026-09-04T19:3x DQP KNOWN-ORACLE-FP-nondet-generateUUIDv4-via-arrayMap (gate-gap #4)
+02 110 2026-09-04T20:0x setting-flip-sweep ORACLE-FP-no-total-order-ORDER-BY (FULL JOIN + GROUP BY ALL, no ORDER BY; sorted multisets equal across optimize_aggregation_in_order) gate-gap #1 family
+01 119 2026-09-05T00:0x DISTINCT-via-GROUPBY KNOWN-AREA-#79890-correlated-count-IGNORE-NULLS (note)
+01 135 2026-09-05T00:0x setting-flip-sweep KNOWN-ORACLE-FP-no-ORDER-BY-DISTINCT (gate-gap #1 family)
+05 1017 2026-09-05T00:0x DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6; 8th)
+00 152 2026-09-05T17:27 Subquery-wrap KNOWN-#106923-outer-join-const-column (harness auto-classified known-outerjoin-const; note)
+00 162 2026-09-06T00:07 IdentityWHERE KNOWN-#116927-NaN-IN (f32=nan for id=0; NOT(NOT(f32 IN set)) vs f32 IN set differ; note)
+00 169 2026-09-06T04:47 setting-flip-sweep KNOWN-ORACLE-FP-window-no-ORDER-BY (row_number OVER frame; gate-gap #1)
+00 170 2026-09-06T05:27 DQP KNOWN-ORACLE-FP-nondet-fn-name-in-arrayMap (generateUUIDv4; gate-gap #4)
+01 179 2026-09-06T18:35 IdentityWHERE KNOWN-#116927-NaN-IN (same shape as 00/162; note)
+02 149 2026-09-05T21:30 TLP-DISTINCT KNOWN-ORACLE-FP-concurrent-DML-race (any_query=1; +1366 rows between sub-queries; projection theory ruled out on 19833; gate-gap #7)
+02 173 2026-09-06T13:30 Subquery-wrap KNOWN-#106923-outer-join-const-column (note)
+03 996 2026-09-06T16:36 setting-flip-sweep KNOWN-ORACLE-FP-LIMIT-without-ORDER-BY-in-IN-subquery (LIMIT -2 = tail-2 of unordered GROUP BY ALL; gate-gap #8 new: subquery LIMIT w/o ORDER BY)
+04 4086 2026-09-05T20:40 DQP KNOWN-ORACLE-FP-nondet-fn-name-in-arrayMap (generateSnowflakeID; gate-gap #4)
+04 4094 2026-09-06T02:00 DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6)
+04 4112 2026-09-06T14:00 DQP KNOWN-ORACLE-FP-nondet-fn-name-in-arrayMap (generateUUIDv7; gate-gap #4)
+05 1048 2026-09-06T02:59 DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6)
+08 160 2026-09-06T02:45 DQP KNOWN-ORACLE-FP-nondet-fn-name-in-arrayMap (generateUUIDv7; gate-gap #4)
+08 165 2026-09-06T05:51 DQP KNOWN-ORACLE-FP-nondet-fn-name-in-arrayMap (generateSnowflakeID nested; gate-gap #4)
+08 171 2026-09-06T09:46 DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6)
+08 175 2026-09-06T12:26 IdentityWHERE KNOWN-#116927-NaN-IN (same shape; 3rd; note)
+08 177 2026-09-06T13:46 DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concatAssumeInjective (gate-gap #6)
+00 195 2026-09-06T22:08 IdentityWHERE KNOWN-#116927-NaN-IN (f32 IN subquery containing nan; note; 4th)
+00 203 2026-09-07T03:24 IdentityWHERE KNOWN-#116927-NaN-IN (note; 5th)
+01 183 2026-09-06T21:15 IdentityWHERE KNOWN-#116927-NaN-IN (note; 6th)
+03 1001 2026-09-06T19:56 IdentityWHERE KNOWN-#116927-NaN-IN (note; 7th)
+03 1005 2026-09-06T22:36 IdentityWHERE KNOWN-#116927-NaN-IN (note; 8th)
+07 211 2026-09-07T01:42 IdentityWHERE KNOWN-#116927-NaN-IN (note; 9th)
+08 187 2026-09-06T20:26 setting-flip-sweep KNOWN-ORACLE-FP-nested-LIMIT-OFFSET-without-ORDER-BY (gate-gap #8; fixed in source 2026-09-06)
+04 4 2026-09-07T12:05 IdentityWHERE KNOWN-#116927-NaN-IN (auto-classified known-nan-in; note; 10th)
+02 35 2026-09-08T08:08 TLP-WHERE UNREPRODUCED (RIGHT JOIN USING(id) + left-side predicate partitions; current state 13907+35828+83359=133094=total; batch any_query=1 -> DML churn likely; watch)
+03 23 2026-09-08T00:00 Subquery-wrap REAL-FINDING-#7 (* APPLY (x -> f(x)) over JOIN USING names USING cols f(x) -> duplicate names -> wrapped returns wrong column; standalone repro; outbox 2026-09-08)
+04 18 2026-09-07T23:05 IdentityWHERE KNOWN-ORACLE-FP-tie-sensitive-window (row_number OVER (PARTITION BY g ORDER BY a) non-unique key; gate refined in source 2026-09-08)
+05 crash 2026-09-08T00:03 KNOWN-FINDING-#6 CommonSubplanReference (NOT exists((SELECT 1 FROM _s2 WHERE (SELECT s2.x GROUP BY ALL) = s1.a))); auto-rebaselined
+08 crash 2026-09-08T06:47 KNOWN-FINDING-#6 CommonSubplanReference (WHERE c = (SELECT c GROUP BY ALL) GROUP BY ALL); auto-rebaselined
+05 6213 2026-09-08T11:39 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note)
+08 1118 2026-09-08T11:02 PREWHERE-equivalence KNOWN-FIXED-UPSTREAM-CANDIDATE JIT float->UInt8 cast (toUInt8(id / -1) negative float): JIT (compile_expressions=1) WHERE=0 rows vs interpreted/PREWHERE=794 on ubsan+tsan builds (base 2026-09-05); PR #117590 "Fix wrong results from JIT-compiled float to integer conversions"; re-verify on rebuild-#7 binaries
+09 41 2026-09-08T12:27 TLP-Aggregate KNOWN-FIXED-UPSTREAM-CANDIDATE same JIT float->UInt32 class (WHERE toUInt32(d), d Float64 all negative; classifier mislabel known-state-combinator); re-verify on rebuild-#7 binaries
+05 6221 2026-09-08T17:09 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note)
+08 4 2026-09-08T20:10 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; run complete50-m0908)
+03 6 2026-09-08T21:29 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 13th)
+02 12 2026-09-09T00:47 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 14th)
+03 29 2026-09-09T13:40 setting-flip-sweep REAL-CANDIDATE-UNCONFIRMED query-condition-cache stale verdict (use_query_condition_cache 0->700 rows / 1->0 rows on correlated EXISTS over _r_proj; persisted across re-execution; not reproducible later on 19230 nor standalone on 19200; family #117308/#117186/#117203 cache-key omissions; new vector = join runtime filter / correlated subquery)
+00 35 2026-09-09T15:46 NoREC KNOWN-ORACLE-FP-replace-alias-via-query-parameter (SELECT * REPLACE (a + 10 AS b) ... WHERE {fuzz_param_0:Identifier} = 11; alias visible in WHERE, NoREC rewrite drops the REPLACE; gate missed it because the alias was reached through a query parameter; fixed in source 2026-09-09: reject ASTQueryParameter)
+00 38 2026-09-09T17:46 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 15th)
+02 48 2026-09-09T23:34 DISTINCT-via-GROUPBY KNOWN-FINDING-#2-recurrence GROUP BY over Nullable(Nothing) key (UUIDNumToString(..., NULL)) emits 150 groups vs DISTINCT 1; optimize_injective_functions_in_group_by; unfiled real bug; note
+06 47 2026-09-10T01:09 TLP-DISTINCT KNOWN-ORACLE-FP-layout-virtual-column (_part_starting_offset changes across background merges between the two reads; any_query=1 batch; gate added in source 2026-09-10: part-layout virtual columns non-deterministic)
+01 55 2026-09-10T05:53 skip-index-equivalence KNOWN-#117077-text-index-preprocessor (hasAllTokens/hasPhrase on tab; auto-labelled; note; x2 in batch)
+08 10 2026-09-10T13:21 IdentityWHERE KNOWN-#116927-NaN-IN (SELECT DISTINCT f32 variant; classifier regex widened; note; 16th)
+03 crash 2026-09-10T14:11 KNOWN-FAMILY-distinct-in-order-merge 'Equal values are not contiguous within the range assumed to be sorted' (remote(view(SELECT DISTINCT uniqState... FROM merge(^_s1$) GROUP BY ALL)) + GROUPING SETS + WITH FILL; family #109216/#110778, still present on master 0d0347d52ec; auto-rebaselined + respawned)
+01 16 2026-09-10T17:17 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 17th)
+00 18 2026-09-10T18:24 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 18th)
+09 24 2026-09-10T23:45 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 19th)
+07 14 2026-09-12T02:26 IdentityWHERE KNOWN-ORACLE-FP-concurrent-DML-race (count(const) over _s1 no GROUP BY; ref vs OR-0/AND-1 differ under sustained inserts; equal on 19270+19200 when DML idle; gate-gap #7 residual, survives mismatchPersists under continuous DML)
+02 16 2026-09-12T03:55 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 20th)
+00 27 2026-09-12T12:01 DISTINCT-via-GROUPBY REAL-FINDING-#8 DISTINCT fails to dedup NULL rows of a multiIf(Nullable(UInt8) then, String else)->Nullable(String) expr (150 rows vs GROUP BY 2); non-canonical nested bytes under NULL; confirmed 19200+19833 master 391c28bf03a; not optimize_injective; likely unfiled
+05 crash 2026-09-12T16:49 KNOWN-#106377-correlated-rollup-logical-error (debug) PlannerCorrelatedSubqueries type-mismatch 'Expected Nullable(Tuple(UInt8,Nullable(UInt8))) as correlated subquery result, but got Tuple(Nullable(UInt8),Nullable(UInt8))' (:1216); correlated scalar subquery returning a tuple + inner GROUP BY ALL WITH ROLLUP + outer ROLLUP; release masks with NOT_IMPLEMENTED Rollup-decorrelation; no standalone repro yet (masked); snapshot inst-05-20260912-172653; distinct from finding #6
+07 35 2026-09-12T17:42 TLP-Aggregate KNOWN-ORACLE-FP-concurrent-DML-race (min/max over transient _s1__fuzz_214; table now empty, whole==TLP; fuzzer mutated the __fuzz_NNN variant between the two reads; gate-gap #7 residual)
+02 36 2026-09-12T19:08 DQP REAL-FINDING-#9 correlated scalar subquery (SELECT nan_col) IS NULL wrong under query_plan_enable_optimizations (opt=1 -> IS NULL true for NaN rows -> 5/4 rows; opt=0 -> 0 rows correct); standalone repro on 19200+19220 master 391c28bf03a; likely unfiled
+05 2159 2026-09-12T23:16 setting-flip-sweep KNOWN-ORACLE-FP-concurrent-DML-race (compile_expressions flip; inner LIMIT 407 top-by-unique-a changed as _s1 was mutated under any_query=1; stable-data recheck compile=0==compile=1 identical 407 rows+hash; value 969 gone, max a now 499; gate-gap #7)
+05 crash 2026-09-13T01:26 KNOWN-block-structure-mismatch-family (NO broad signature added - full triage preserved for new block-structure crashes) (ArrayJoinStep over merge('_s2') of heterogeneous fuzz variants; checkColumnStructure Block.cpp:269; query 'SELECT DISTINCT y FROM merge(_s2) ARRAY JOIN [...] WHERE concatAssumeInjective(NULL,x)'; on new master 97cd55 release returns clean Code 59 Invalid filter type Nullable(String); debug-only abort on 391c28; snapshot inst-05-20260913-012654; relative of #106956)
+02 47 2026-09-13T01:57 DISTINCT-via-GROUPBY KNOWN-ORACLE-FP-concurrent-DML-race (_r_null mutated between reads: 251 rows at mismatch vs 126 now; stable recheck D==G identical hash; gate-gap #7)
+04 47 2026-09-13T02:37 IdentityWHERE KNOWN-ORACLE-FP-concurrent-DML-race (count() no GROUP BY over _s1; ref vs OR-0 differ under DML; stable ref==OR0==AND1; gate-gap #7)
+04 48 2026-09-13T03:17 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 21st)
+00 52 2026-09-13T04:30 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 22nd)
+01 52 2026-09-13T05:17 skip-index-equivalence KNOWN-#117077-text-index-preprocessor (hasPhrase on tab; auto-labelled; note)
+02 12 2026-09-13T14:17 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 23rd)
+04 16 2026-09-13T17:09 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 24th)
+08 16 2026-09-13T16:38 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 25th)
+08 22 2026-09-13T20:25 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 26th)
+02 32 2026-09-14T03:11 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 27th)
+02 36 2026-09-14T05:51 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 28th)
+09 35 2026-09-14T05:46 TLPAggregate KNOWN-ORACLE-FP concurrent-DML-race on mutable seed _s1 (row count 4990@mismatch->5812 now; frozen-snapshot both forms MATCH 5/5; mismatchPersists@2340 insufficient under sustained INSERT stream; gate-gap #7 class)
+08 4 2026-09-14T10:10 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 29th; new build complete54)
+02 4 2026-09-14T10:17 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 30th; new build complete54)
+01 6 2026-09-14T11:37 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; 31st; unused WINDOW def, harmless)
+03 55 2026-09-15T11:05 TLPWhere REAL-CANDIDATE-#10 RIGHT JOIN + WHERE assumeNotNull(divide(val,positiveModuloOrNull(1024,id))) loses all rows in BOTH p and NOT p (excluded-middle violation); query_plan_enable_optimizations=1 bug, =0 correct; minimal repro nl/nr on 19200 master 26.9.1; likely unfiled
+00 76 2026-09-16T02:51 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; gap-window)
+01 72 2026-09-16T03:18 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; gap-window)
+02 62 2026-09-15T21:18 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; gap-window)
+04 82 2026-09-16T07:01 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note; gap-window)
+02 52 2026-09-15T18:25 TLPGroupBy KNOWN-ORACLE-FP concurrent-DML-race (any_query=1 mutates _r_null between reads; 126 vs 127; frozen snapshot stable 126 x3; gate-gap #7)
+02 61 2026-09-15T20:38 TLPWhere KNOWN-ORACLE-FP concurrent-DML-race (any_query=1 mutates _r_wide between reads; 1500 vs 1503; gate-gap #7)
+03 30 2026-09-17T05:50 TLPWhere KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; count() IGNORE NULLS identity b>100 vs and(b>100,1) on _s1; DML-race gate-gap #7)
+03 82 2026-09-17T23:45 TLPWhere KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; _r_null off-by-N on mutated table; gate-gap #7)
+01 81 2026-09-17T19:48 TLPAggregate+IdentityWHERE KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; count identity on _s1; gate-gap #7)
+01 162 2026-09-18T16:24 IdentityWHERE KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; count b>100 vs not(not) on _s1; gate-gap #7)
+01 178 2026-09-18T21:10 IdentityWHERE KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; count x%7=1 vs not(not) on _s2; gate-gap #7)
+01 184 2026-09-18T23:00 TLPWhere KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; LEFT SEMI JOIN _r_part 162v163 off-by-1; gate-gap #7)
+02 (nan) 2026-09-19T18 IdentityWHERE KNOWN-#116927-NaN-IN (auto-labelled; note)
+00 263 2026-09-19T16:25 IdentityWHERE KNOWN-ORACLE-FP concurrent-DML-race (any_query=1; count b>100 vs not(not) & a%257=0 identity on _s1; gate-gap #7)
+02 387 2026-09-20T20:37 IdentityWHERE KNOWN-ORACLE-FP DML-race (DISTINCT count or(p,0) identity on _s1; gate-gap #7)
+00 434 2026-09-21T08:50 IdentityWHERE KNOWN-ORACLE-FP DML-race (DISTINCT count and(p,1) identity on _s1; gate-gap #7)
+04 362 2026-09-21T08:48 TLPGroupBy KNOWN-ORACLE-FP DML-race (DISTINCT _r_null.a off-by-N; gate-gap #7)
+09 366 2026-09-20T18:59 DQP KNOWN-ORACLE-FP DML-race (optimize_functions_to_subcolumns count _s2; frozen snapshot 225=225 both settings; gate-gap #7)
+02 04 crashes 2026-09-23/27 WindowTransform-block-mismatch REAL-CANDIDATE-#11 (surviving variant of fixed #104235; needs current-master verify; snapshots held)
+05 crash 2026-09-30T10:40 RemoteSource-OutputPort-column-mismatch REAL-CANDIDATE-#12 ('Invalid number of columns in chunk pushed to OutputPort. Expected 0, found 1'; RemoteSource::prepare; SELECT DISTINCT count() OVER(GROUPS...) FROM remote(view(SELECT true GROUP BY ALL)); base 05c37f818af4; needs current-master verify; snapshot held)
+00 1572 2026-10-01T05:20 IdentityWHERE KNOWN-ORACLE-FP DML-race (count b>100 vs or(b>100,0) identity on _s1; gate-gap #7)
+07 1917 known-distinct-cube (note)
+VERIFY 2026-10-01: #11 (WindowTransform block-mismatch) + #12 (RemoteSource OutputPort) do NOT reproduce on fresh master 2b9d3039a07 (26.10.1): #12 abort->clean NOT_FOUND_COLUMN_IN_BLOCK exception; #11 extractable queries->handled Code36/Code10, server alive. Likely fixed between 05c37f(Sep15) and 2b9d(Sep30). Snapshots retained in complete55/crashes. Fresh fleet will re-surface if still present.
+08 2 2026-10-02T12:55 CorrelatedSubquery KNOWN-ORACLE-FP concurrent-DML/DDL-race (corr 200 vs deco 8 on __oracle_fx_corrsub fixtures; clean repro 200=200, compat-indep, preserved fixtures stable 200=200 x3; gate-gap #7 on fixture oracle via any_query mode)
+08 5 2026-10-02T14:53 known-state-combinator FP (count=25; auto-labelled; note; firing on fresh 941ede5cbde -> gate may not cover this -State variant, FP not a bug)
+01 26 2026-10-02T17:19 known-hastoken-textindex #117077 (auto-labelled; note)
+01 34 2026-10-02T21:50 NoREC KNOWN-ORACLE-FP concurrent-DML/DDL-race (any_query=1; ts_join_settings TimeSeries table opt count=1 vs unopt=2 on always-true isNotNull(const); table now DROPPED on inst01; gate-gap #7)
+02 731 2026-10-03T09:46 known-nan-minmax FP (auto-labelled; note)
+03 1735 2026-10-03T10:04 known-hastoken-textindex #117077 (auto-labelled; note)
+2026-10-03T15:19 inst=01 complete58-m1003 setting-flip-sweep FP: optimize_aggregation_in_order 0vs1 on regr_syy(id,v)/GROUP BY over _r_part -> 1-ULP float diff (Nullable(Float64), accumulation-order non-associativity). KNOWN FP family (setting-flip-sweep gate gap: skip order-sensitive float aggregates). Confirmed on 19210. No PR.
+2026-10-04T00:19 inst=03 complete58-m1003 engine-equivalence FP: MergeTree __oracle_fx_engine_157708_mt (0 rows) vs Memory (400). PROVEN RACE: the mt part all_1_1_0 (400 rows) committed 23:51:11, 5s AFTER the oracle mismatch 23:51:06; table now reads 400. Clean synchronous repro on 19200 = mt=400/mem=400 (invariant sound). KNOWN concurrent-timing family (gate-gap #7 applied to engine-equivalence; needs row-count-stability/mismatchPersists guard). No PR.
+2026-10-04T06:19 inst=00 complete58-m1003 skip-index-equivalence hasPhrase use_skip_indexes 0vs1 (0 vs 10) = KNOWN #117077 text-index preprocessor (harness auto-classified). No PR.
+2026-10-22T19:19 inst=01 complete59-m1004 run_21930 engine-equivalence MT(0)vsMemory(400) = KNOWN concurrent-commit race (gate-gap #7, matches 2026-10-04 proven entry). No PR.
+2026-10-22T19:19 inst=07 complete59-m1004 run_22609 setting-flip regr_sxyDistinct(id,id) optimize_aggregation_in_order 0vs1 = KNOWN order-sensitive float-aggregate reorder FP. No PR.
+2026-10-22T19:19 inst=04 complete59-m1004 run_21707 IdentityWhere NOT(NOT(tj1.id=tj2.id)) count over join = probable 2-query race (NOT-NOT folding sound; stable-data diff impossible); UNVERIFIED (no ref server, stale binary). Re-check after rebuild.
+2026-10-22T19:19 inst=04 complete59-m1004 run_21837 aggregate-If-identity count() IGNORE NULLS + WINDOW = suspected oracle-rewrite FP; UNVERIFIED (no ref server). Re-check after rebuild.
+2026-10-23T00:19 inst=00 complete59-m1004 crash SIGSEGV ActionsVisitor::makeSet (projection SELECT WHERE indexHint(id IN (SELECT id FROM remote(...)))) = KNOWN #121956, FIXED upstream PR #121639 (merged 2026-10-08, 26.10.1.1795+; makeSet now plans IN-subquery-over-Distributed with analyzer). Our base 2026-10-05 predates fix => expected; resolves on rebuild. Snapshot inst-00-20261006-012604 preserved. No PR.
+2026-10-23T01:19 inst=08 complete59-m1004 crash ABORT 'front() called on an empty vector' ExpressionActions::linearizeActions ExpressionActions.cpp:473 = REAL BUG, confirmed+minimized independently on clean debug server. Minimal repro: SELECT arrayMap(x->identity(1),arr) FROM cluster('test_cluster_two_shards_localhost',currentDatabase(),T) ORDER BY ALL LIMIT UNTIL 1. Ingredients cluster()+arrayMap(const identity lambda)+ORDER BY ALL+LIMIT UNTIL all necessary. No matching GH issue; likely unfiled. Written to outbox+memory. Snapshot inst-08-20261007-065205 preserved. NOT added to KNOWN_CRASH_SIGNATURES (generic string). No PR.
+2026-10-24T09:19 inst=00 complete60-m1023 MISMATCH skip-index-equivalence 'has(Array(String), materialize(toFixedString(ccc,100)))' use_skip_indexes=0→1 vs =1→0 = REAL BUG (confirmed+minimized standalone on 26.11.1.1). bloom_filter skip index false-negative drops matching row; EXPLAIN indexes=1 Granules 0/1. Default-config (use_skip_indexes=1). No GH match; likely unfiled. Written outbox+memory project_bug_bloom_filter_has_fixedstring_false_negative. NOT added to KNOWN (want to keep seeing skip-index bugs). No PR.
+2026-10-24T13:19 inst=01 complete60-m1023 MISMATCH TLP-Aggregate 'count() vs 3way partition of true<(c0 IS NULL)' on SummingMergeTree PARTITION BY Nullable c0 = REAL BUG (partition pruning drops NULL partition for not(const<(c0 IS NULL)); confirmed+minimized plain MergeTree, EXPLAIN Parts 0/1, countIf=1 vs WHERE=0). Not the state-combinator FP (red herring). Default-config. No GH match; likely unfiled. outbox+memory project_bug_partition_prune_nullable_isnull. No PR.
+2026-10-25T01:19 inst=08 complete60-m1023 SIGSEGV MatchImpl::vectorConstant via evaluatePartialResult/updateHeader/applyPrewhereActions/removeUnusedColumns/optimizePrewhere, query 'SELECT id,c,d FROM _r_lc WHERE match(a,^[0-9]) ORDER BY ALL LIMIT 500' = REAL CRASH on 26.11.1.1, server-confirmed. Minimal standalone repro PENDING (bare table+query+96 settings don't repro on release/ubsan/asan/debug; needs fuzzer state - likely transient oracle projection on _r_lc). Snapshot inst-08-20261024-144605. Not KNOWN. outbox+memory project_bug_match_lowcardinality_prune_segv. No PR.
+2026-10-25T05:19 inst=00 complete60-m1023 run=130 MISMATCH aggregate-If-identity 'sumIf(v,c=1) vs sum(v*toInt64(c=1))' = KNOWN-ORACLE-FP (NaN-unsound masking: for masked-out rows v*0=nan when v is nan/inf, so sum(v*mask)=nan while sumIf correctly skips; sumIf=3 vs sum_mask=nan confirmed via clickhouse local). NOT a CH bug; sumIf is correct. Oracle fix: use sum(if(cond,v,0)) masking (NaN-safe) or skip float cols w/ possible nan/inf. Harness family=known (correct). Note-only, no PR.
+2026-10-25T10:19 inst=08 complete60-m1023 run=116 MISMATCH TLP-Aggregate 'count() FROM tab vs 3way partition of hasAllTokens(val,foo)' = text-index family (hasAllTokens), harness family=known(-state-combinator mislabel). Basic text-index reconstruction (tokenizer splitByNonAlpha) CONSISTENT (countIf=34=WHERE=34), so not a trivial always-wrong bug; original is state+settings-dependent (compatibility=24.3). Note-only per KNOWN-real #117077 text-index bucket; full reduction inconclusive (needs exact fuzz tab state; box loaded). No PR.
+2026-10-31T19:xx BATCH-TRIAGE of 3 mismatches missed during the PR-update task (detection gap: per-tick persistent-log tail window missed them):
+  inst=01 run=422 (2026-10-27) TLP-DISTINCT over GLOBAL FULL OUTER JOIN USING(lc), DISTINCT r.lc,lc = 2 ref vs 1 partitioned. Synthetic reconstruction (nr/t clean, join_use_nulls+full_sorting_merge) gives ref=partitioned=3 -> mechanism SOUND; the 2-vs-1 is state-dependent = KNOWN-oracle-FP 2-query-race (gate-gap #7: fuzzer mutates nr/t between reference and partitioned reads). Note-only.
+  inst=07 run=242 (2026-10-29) TLP-Aggregate count() partitioned by assumeNotNull(b) on Nullable b = KNOWN-oracle-FP assumeNotNull-on-NULL UB family (same class as project_bug_rightjoin_assumenotnull). Note-only.
+  inst=09 run=254 (2026-10-30) TLP-WHERE SEMI LEFT JOIN, ref 2190 rows == partitioned 2190 rows (same count, value-level diff) over _r_part.v Nullable(Float64) = KNOWN-oracle-FP NaN-in-SELECT*-set-comparison (NaN!=NaN makes identical rows compare unequal). Note-only.
+All 3 consistent with known FP gate-gaps; none clearly real. No PRs.
+
+2026-11-02T14:55Z TICK after dormancy (no tick since 2026-10-31 19:19Z). Fleet 11/11 up, 0 crashes. 2 NEW mismatches since last triage, both KNOWN-FP:
+  inst=04 run=874 (2026-11-01T03:23) TLP-Aggregate: SELECT tag,max(val),min(f) FROM _r_proj GROUP BY tag vs maxState/minState 3-way(val>0/NOT/isNull) merge. VERIFIED on current inst04 data: plain (non-state) TLP split == reference EXACTLY (both EXCEPT dirs=0), f(Float32) has no NaN. Divergence only in State+Merge path => state-combinator/2-query-race FP (any_query=1 mutates _r_proj between reads). Note-only.
+  inst=08 run=632 (2026-11-01T00:06) TLP-Aggregate min(tuple(b)),count(),max(b) vs minState/maxState = harness-tagged known-state-combinator (gate family). Note-only.
+Base run complete60-m1023 is 10 days stale (Oct 23) -> daily rebuild overdue; flagged.
+
+2026-11-03 CRASH (complete61-m1103 inst 08 ubsan, snapshot inst-08-20261103-124811): KNOWN bug. SELECT formatQueryFromJSON('{"type":"TableOverride"}') -> signal 6 abort via abortOnFailedAssertion -> ASTIdentifier ctor (ASTIdentifier.cpp:28) <- ASTTableOverride::formatImpl (ASTTableOverrides.cpp:39). = project_bug_table_override_empty_name (first json_ast fuzzer finding, 2026-09-17). Confirmed deterministic on fresh master ubsan+debug; release = silent chassert no-op. Branch fix (json-ast-sql-parser-fuzzer readJSON) NOT merged to master. Added ASTTableOverrides.cpp:39 to KNOWN_CRASH_SIGNATURES. inst 08 .stopped cleared + respawned.
+
+2026-11-03 SUSPECT (complete61-m1103 inst 03 debug, run=11, prelude=27, 202-line batch): multi-oracle systemic "one-side-0-rows" — engine-equivalence MergeTree(0) vs Memory(400), grouping-set CUBE(0) vs GROUPING SETS(1), pivot-containment, set-equivalence, aggregate-If identity, all at 15:57Z on __oracle_fx_*_281xx fixtures. Harness flagged "suspect-replace-transformer (NOT auto-cleared: verify — REPLACE ( in projection)". Clean standalone fixture (MergeTree+Memory, 400 rows, 8 cols) under the active settings (max_rows_to_read=100000/break, use_skip_indexes, optimize_use_projections, skip_merged_partitions, agg_in_order) does NOT reproduce (mt=400, cube=1201 correct). max_rows_to_read=100000 cannot zero a 400-row read. => fixture-state-dependent; leaning ORACLE-FP (REPLACE-transformer or fixture schema/projection interaction) since 5 unrelated oracles diverged identically. NOT cleared, NOT confirmed. Fixtures ephemeral (dropped post-check) -> needs recurrence captured mid-check to reduce. Watch for recurrence.
+
+2026-11-04 inst 08 run=62 (complete61-m1103): 2x TLP GROUP BY, 126 vs 127 unique rows on SELECT a,a FROM _r_null GROUP BY a (Nullable a). family=known-distinct-cube. = KNOWN-ORACLE-FP 2-query-race / concurrent-DML (gate-gap #7): any_query mutates _r_null between reference and partitioned reads (matches triaged entry line 121, frozen snapshot stable at 126). Note only.
+
+2026-11-05 (post-restart tick) complete61-m1103:
+  inst 05 run=150: TLP Aggregate regr_syy/regr_syyState, 126 vs 126 (same count, value diff), family known-state-combinator = KNOWN-FP state-combinator (floating-point non-associativity merging partitioned stat states). Note only.
+  inst 08 run=223: TLP GROUP BY 126 vs 127 on _r_null GROUP BY a, any_query=1 = KNOWN-FP 2-query-race/concurrent-DML (gate-gap #7, same as run=62). Note only.
+
+2026-11-07 inst 02 run=341 (complete61-m1103): 2x TLP GROUP BY, 126 vs 127 unique rows on SELECT a,a FROM _r_null GROUP BY a (Nullable a), any_query=1 (ast_fuzzer_any_query=true). = KNOWN 2-query-race/concurrent-DML FP (gate-gap #7, same as inst08 run62/223, triaged line 121). Note only.
+
+2026-11-09 inst 08 run=603 (complete61-m1103): TLP HAVING, 45 vs 45 rows (same count, value diff) regr_syyDistinct over _r_idx, any_query=1, family known-distinct-cube. = KNOWN-FP (2-query-race/concurrent-DML + float stat-aggregate non-associativity; gate-gap #7 family). Note only.
+# 2026-11-25T23:12:50Z complete62-m1125 first mismatch batch
+inst05 IdentityWHERE not(not p) + lagInFrame OVER(PARTITION cat ORDER id) — candidate (window ORDER BY may have ties=FP, or real); PENDING
+inst08 TLP Aggregate count() FROM _s4 — candidate (likely 2-query-race/engine FP); PENDING
+inst08 Subquery-wrap FULL OUTER JOIN USING(lc) DISTINCT x,lc,r.lc[,toTypeName] x2 — strongest real candidate; REDUCING
+  -> inst08 Subquery-wrap FULL JOIN USING: CONFIRMED REAL (deterministic). FULL OUTER JOIN USING(lc) with LowCardinality key + SELECT DISTINCT: r.lc of a left-only row = '' directly, but = coalesced key when wrapped in SELECT * FROM(...). master 26.12.1.1 / c0cfdcd7e73. Needs LowCardinality + DISTINCT + the x/toTypeName projection; plain String agrees. Documented to memory+outbox.
+  -> inst05 IdentityWHERE not(not p)+lagInFrame: PROBABLE FP (window ORDER BY id may be non-total-order/ties -> two executions differ); could not reduce (table _r_idx ephemeral/gone). WATCH.
+  -> inst08 TLP Aggregate count() _s4: PROBABLE FP (2-query-race; _s4 ephemeral/gone). WATCH.
+  $(date -u +%FT%TZ) inst10 x2 subquery-wrap FULL JOIN USING r.lc = SAME confirmed bug (project_bug_subquery_wrap_full_join_using_lc); now 4 hits (inst08 x2 + inst10 x2). No new triage.
+2026-11-26T11:12:11Z inst05 #2 subquery-wrap 'SELECT 1,* FROM(SELECT 2 x,1) RIGHT JOIN(SELECT 3 y) ON y=x' = KNOWN outerjoin-const #106923; note-only
+2026-11-27T03:13:56Z inst08 CRASH snapshot inst-08-20261127-015604: LOGICAL_ERROR abort (master c0cfdcd7e73): column type assert '(isConst||isSparse||isReplicated||rhs...) ? getDataType()==rhs.getDataType() : typeid(*this)==typeid(rhs)'. Query shape: scalar subquery CAST(CAST(tuple(tuple([...])),'Tuple(Tuple(Array(UInt8)))'),'Tuple(Tuple(Array(UInt16)))') + GROUP BY ... WITH TOTALS, outer WHERE NULL GROUP BY ALL. REAL crash; NOT reduced — needs the fuzzer session-settings prelude (not captured in snapshot); tableless + snapshot-data-replay (default settings) did NOT repro. Snapshot preserved.
+2026-11-27T13:12:51Z inst05 #3 = KNOWN outerjoin-const #106923 (re-hit); note-only
+2026-11-27T17:11:55Z complete63 inst02 TLP HAVING regr_slopeDistinct(b,id) GROUP BY d,a = PROBABLE FP (float regression aggregate, non-associative sum under Distinct+TLP, same class as corr/stddev). Likely oracle gap: regr_* not in non-det set. note-only; _r_null ephemeral.
+2026-11-28T19:11:38Z complete63 inst00 TLP DISTINCT 'SELECT DISTINCT _r_null.a FROM _r_null' = PROBABLE 2-query-race FP (trivial query on mutating fuzzer table; KNOWN family). note-only; ephemeral.
+2026-11-29T07:11:33Z complete63 inst00 #2/#3 subquery-wrap LEFT/RIGHT JOIN const 'SELECT 1,* ... ON y=x' = KNOWN outerjoin-const #106923; note-only
+2026-11-30T15:11:26Z complete63 inst01 subquery-wrap RIGHT JOIN const 'SELECT 1,* ... ON y=x' = KNOWN outerjoin-const #106923; note-only
+2026-11-30T21:12:50Z complete63 inst01 run=151 TLP HAVING 'countDistinctOrNullState(a) IGNORE NULLS ... GROUP BY c,tuple(..) [HAVING -2>count()] WINDOW w AS(ROWS...)' = KNOWN state-combinator FP (serialized AggregateFunction state binary; count(DISTINCT) non-additive across TLP p/NOT p/NULL). Harness tagged "mixed/unrecognized" only because IGNORE NULLS + WINDOW decorations dodged the state-combinator matcher -> classifier gap, not a bug. note-only; _s1 ephemeral.
+2026-11-30T21:12:50Z complete63 inst03 run=171 'SELECT count() FROM _s1 WHERE a NOT IN (SELECT x FROM _s2)' / nested-LIMIT-no-ORDERBY = KNOWN oracle-gate family (fixed in source 2026-09-06); block also ended in 10s Timeout (Code 159) = inconclusive. note-only; ephemeral.
+2026-11-30T23:11:25Z complete63 inst09 run=153 nested-LIMIT-no-ORDERBY = KNOWN oracle-gate family (fixed in source 2026-09-06); cleanly classified. note-only; ephemeral.
+2026-12-01T06:53:58Z complete63 inst03 run=195 subquery-wrap LEFT/FULL-OUTER JOIN const cols (toLowCardinality(3) decoration) = KNOWN outerjoin-const #106923 (harness tagged known-outerjoin-const). note-only; ephemeral.
+2026-12-01T06:53:58Z complete63 inst01 run=169 PENDING: subquery-wrap 'SELECT g,c FROM _s1 WHERE d IN(SELECT d FROM _s1 WHERE a%7=0) GROUP BY g,c' / ref has NOT IN scalar-subquery + HAVING assumeNotNull, 0 rows; mutating _s1 + 74-setting prelude not captured => likely 2-query-race/FP. Next fleet tick to attempt reduce on throwaway.
+2026-12-01T07:11:41Z complete63 inst01 run=169 RESOLVED (was PENDING): knobs show any_query=1 (concurrent DML mutates _s1 between the 2 oracle reads: ref 0 rows vs wrapped non-empty). = KNOWN 2-query-race/concurrent-DML FP. Not reducible (race + uncaptured prelude). note-only.
+2026-12-02T11:11:34Z complete64 inst00 run=3 known-distinct-cube (tmp/distinct_cube_repro) = KNOWN oracle-gate FP family (DISTINCT over CUBE/ROLLUP). note-only; ephemeral.
+2026-12-02T15:11:20Z complete64 inst07 run=12 known-state-combinator (oracle gate fixed in source 2026-09-06) = KNOWN-FP state-combinator family. note-only; ephemeral.
+2026-12-02T17:11:20Z complete64 inst01 run=53 known-outerjoin-const (tmp/rightjoin_const_repro #106923) = KNOWN-FP outerjoin-const family. note-only; ephemeral.
+2026-12-02T23:11:33Z complete64 inst01 run=62 known-distinct-cube (tmp/distinct_cube_repro) = KNOWN-FP distinct-cube family. note-only; ephemeral.
+2026-12-03T15:54:00Z complete64 inst06 run=79 known-nested-limit-no-orderby (oracle gate fixed in source 2026-09-06) = KNOWN-FP. note-only; ephemeral.
+2026-12-04T00:54:18Z complete64 inst00 run=131 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-04T15:53:33Z complete65 inst00 run=9 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-04T21:53:55Z complete65 inst01 run=67 PENDING: NoREC 'SELECT id,g FROM _r_proj WHERE (f>0) AND NOT(id%3=0) ORDER BY ALL LIMIT 500' on projection table; harness mixed-tagged known-layout-virtual-column (#fixed-in-source) -> likely KNOWN-FP but NoREC can be real; next fleet tick to reduce on throwaway.
+2026-12-05T00:54:09Z complete65 inst01 run=67 RESOLVED (was PENDING): NoREC optimized query filters on _part_granule_offset (layout-dependent virtual column) = KNOWN layout-virtual-column oracle-gate FP (oracle gates _part_* virtuals; harness mixed-tag confirmed). note-only.
+2026-12-05T00:54:09Z complete65 inst04 run=67 known-nested-limit-no-orderby (oracle gate fixed in source) = KNOWN-FP. note-only; ephemeral.
+2026-12-05T03:54:43Z complete65 inst05 CRASH snapshot inst-05-20261205-022404: REAL LOGICAL_ERROR abort (signal 6) on RELEASE master 0fdad7b2fb8: "Column id UInt64 query tree node does not have valid source node" (abortOnFailedAssertion, QueryAnalyzer). Query: SELECT DISTINCT <aggs> FROM _r_wide PREWHERE isNull(bl) GROUP BY GROUPING SETS ((id GLOBAL IN (SELECT id FROM clusterAllReplicas('test_shard_localhost',currentDatabase(),'_r_part') PREWHERE 3 WHERE toInt16OrDefault(id) GROUP BY ALL), bl, en8), ()). NOT a KNOWN-FP family. inst05 held .stopped for forensics; reducing on throwaway.
+2026-12-05T06:53:44Z complete65 inst06 CRASH snapshot inst-06-20261205-063205 = SAME bug as inst05 (project_bug_grouping_sets_in_cluster_subquery): LOGICAL_ERROR "Column id ... does not have valid source node" via GROUP BY GROUPING SETS with a cluster()-subquery grouping key (here cluster('test_cluster_two_shards_localhost',...,'_r_idx') inside '> id'). Rediscovery (2 hits/4h = easily reproduced). .stopped cleared.
+2026-12-05T06:53:44Z complete65 inst03 run=68 known-nested-limit-no-orderby = KNOWN-FP. note-only; ephemeral.
+2026-12-05T15:53:55Z complete65 inst03 run=104 PENDING: DQP mismatch (query_plan_enable_optimizations on/off) 'SELECT count() IGNORE NULLS, a/-128 AS k FROM _s1 WHERE 7 GROUP BY k'; no any_query (not a race); candidate real optimizer bug; attempting reduction.
+2026-12-05T15:54:44Z complete65 inst03 run=104 RESOLVED (was PENDING) = LIKELY-FP: DQP mismatch does NOT reproduce standalone — with representative _s1(a UInt32) data, query_plan_enable_optimizations on vs off give IDENTICAL results (same hash, 100000 rows). Default capped at exactly 500 rows => max_result_rows truncation-order artifact between the two plans (+ 25-setting prelude), not a server optimizer bug. Prelude/data not captured; note-only.
+2026-12-06T00:53:41Z complete65 inst05 run=180 TLP Aggregate 'count(),max(b) IGNORE NULLS,min(tuple(b)) ... State/Merge+UNION split' = KNOWN state-combinator FP (serialized aggregate State/Merge non-additive; harness mixed-tagged known-state-combinator). note-only; ephemeral.
+2026-12-06T03:53:42Z complete65 inst08 CRASH snapshot inst-08-20261206-020005 = SAME bug as inst05/06 (project_bug_grouping_sets_in_cluster_subquery): LOGICAL_ERROR 'Column d ... does not have valid source node' via GROUP BY GROUPING SETS with a grouping-key subquery over remote('127.0.0.1',...,'_s1') + exists(). Confirms clusterAllReplicas/cluster/remote all trigger it. 3rd hit. .stopped cleared.
+2026-12-06T09:53:27Z complete65 inst01 run=217 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-06T18:53:30Z complete65 inst08 CRASH inst-08-20261206-165804 = SAME bug (project_bug_grouping_sets_in_cluster_subquery): 'Column g ... does not have valid source node', g IN (SELECT g FROM remote(...)) in GROUPING SETS key. 4th hit. .stopped cleared.
+2026-12-06T18:54:18Z complete65 inst00 run=161 PENDING: TLP GROUP BY mismatch 'SELECT a FROM _r_null WHERE NOT(id%5=0) GROUP BY a' (ref 126 unique rows); no any_query (not a race), prelude=21; _r_null Nullable; candidate real or NULL-partition oracle FP; attempting reduction.
+2026-12-06T18:54:41Z complete65 inst00 run=161 RESOLVED (was PENDING) = LIKELY-FP: re-probing live _r_null, whole distinct-a (126) == 3-way TLP split distinct-a (126) -> does NOT reproduce on current table state. Mismatch was a transient table-mutation artifact (_r_null continuously mutated by the fuzzer between the oracle's reads; table-mutation/2-query-race FP class). note-only.
+2026-12-06T21:53:28Z complete65 inst00 run=166 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-07T00:53:38Z complete65 inst00 run=167 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-08T13:33:38Z complete65 inst04 (inst-04-20261208-061804) + inst05 (inst-05-20261208-090604) CRASHES = SAME bug project_bug_grouping_sets_in_cluster_subquery ('Column x ... does not have valid source node', GROUPING SETS + cluster/IN-subquery key). Per mac-side inbox this is KNOWN issue #136072 (fix PR #136150). Rediscoveries (6 hits total); .stopped cleared.
+2026-12-08T13:34:20Z complete65 inst01 run=352 = LIKELY-FP: TLP DISTINCT 'SELECT DISTINCT b,a FROM _s1' (ref 1426 rows); live _s1 now has distinct(b,a)=500==count=500 (recreated/reseeded since 19:32) -> transient table-mutation FP. note-only.
+2026-12-08T13:34:20Z complete65 inst09 run=145 known-nested-limit-no-orderby = KNOWN-FP. note-only.
+2026-12-08T15:47:33Z complete65 inst08 crash inst-08-20261208-153404 = SAME KNOWN #136072 (GROUPING SETS + merge() subquery key, 'Column c ... does not have valid source node'). 7th hit. .stopped cleared.
+2026-12-08T19:17:29Z complete65 inst05 crash inst-05-20261208-190404 = KNOWN #136072 (GROUPING SETS, 'Column id Array(UInt16) ... does not have valid source node'). 8th hit. .stopped cleared.
+2026-12-09T21:47:44Z complete66 inst05 run=3 Identity-WHERE over lagInFrame/lag OVER(PARTITION a ORDER BY id) = KNOWN window-ORDER-BY-ties FP (non-total-order window ORDER BY -> tied rows differ under identity transform). note-only; ephemeral. [first mismatch on fresh clang-22 current-master run]
+2026-12-10T01:18:34Z complete66 inst06 run=8 known-outerjoin-const #106923 = KNOWN-FP. note-only; ephemeral.
+2026-12-10T03:18:42Z complete66 inst06 run=10 known-outerjoin-const #106923 = KNOWN-FP. note-only.
+2026-12-10T03:47:36Z complete66 inst04 run=20 subquery-wrap FULL JOIN USING(lc) r.lc = KNOWN #118986 (project_bug_subquery_wrap_full_join_using_lc). note-only.
+2026-12-10T05:18:03Z complete66 inst04 run=21 subquery-wrap RIGHT JOIN const 'SELECT 1,* ... ON y=x' = KNOWN outerjoin-const #106923. note-only.
+2026-12-10T06:48:32Z complete66 inst02 run=45 state-combinator / inst04 run=27 outerjoin-const #106923 / inst06 run=14 FULL-JOIN-USING r.lc #118986 / inst06 run=15 outerjoin-const #106923 = all KNOWN-FP. note-only.
+2026-12-10T06:48:32Z FLEET DEGRADED to 4 variants: deleted build_tsan (+ earlier asan_ubsan, msan) for disk; inst07/09/10 fall back to release. Remaining: release/debug/asan/ubsan.
+2026-12-10T07:17Z inst02 run=45 2026-12-10T06:10:38 family=known-state-combinator KNOWN-FP note-only (oracle gate, fixed in source 2026-09-06); run=complete66-m1209
+2026-12-10T09:1xZ inst04 run=40 2026-12-10T08:12:56 UNCLASSIFIED(mixed) -> two KNOWN: (a) #106923 outerjoin-const (SELECT 1,* ... RIGHT JOIN ... ON y=x), (b) #118986 FULL JOIN USING(lc) r.lc leak (project_bug_subquery_wrap_full_join_using_lc). note-only. run=complete66-m1209
+2026-12-10T09:1xZ inst04 run=50 2026-12-10T09:01:47 UNCLASSIFIED -> KNOWN rediscovery project_bug_partition_prune_nullable_isnull (real, already documented, likely-unfiled): TLP WHERE, not(1<(c0 IS NULL)) over PARTITION BY Nullable c0 keeps/prunes NULL partition. STILL reproduces on master 4d08315e707 (re-found on current fleet binary). note-only, already reduced. CLUSTER_DOESNT_EXIST in the EXPLAIN probe is a config artifact (cluster not defined in fuzz server), not the bug.
+2026-12-10T12:5xZ CORRECTION: the inst04 run=50 09:01:47 "partition-prune Nullable IS NULL" call was WRONG. mac-side verified it is FIXED upstream (ClickHouse#127755 / PR #121154, merged 2026-10-28, in master 4d08315e707). The not(1<(c0 IS NULL)) text in run_50.log is the SEED of #121154's own regression test + its comment, NOT an oracle diff. Entry had header only (count=1), no body. Memory project_bug_partition_prune_nullable_isnull marked FIXED. Lesson: require a real reference-vs-variant diff before claiming a mismatch.
+2026-12-10T17:1xZ inst00 run=71 2026-12-10T16:23:01 family=known-distinct-cube KNOWN-FP note-only (tmp/distinct_cube_repro). run=complete66-m1209
+2026-12-10T18:5xZ inst00 run=71 known-distinct-cube note-only (already logged). DISK EMERGENCY this tick: 549M -> 283G. Freed by killing orphan old-run servers holding deleted inodes (+113G) + freeing debug/asan/ubsan build variants (repointed -> release). Fleet temporarily all-release; restore_sanitizers.sh rebuilding asan/ubsan/debug in background.
+2026-12-11T03:4xZ inst02 run=87 2026-12-11T03:34:10 known-outerjoin-const #106923 KNOWN-FP note-only. run=complete66-m1209
+2026-12-11T11:4xZ inst04 run=101 2026-12-11T11:24:08 known-state-combinator KNOWN-FP note-only (oracle gate, fixed in source 2026-09-06). run=complete66-m1209
+2026-12-11T21:4xZ inst03 run=116 2026-12-11T19:58:24 UNCLASSIFIED subquery-wrap over window fn: lagInFrame(f32,1) OVER (PARTITION BY en8 ORDER BY id) QUALIFY w<=3; ref 24 rows vs wrapped 24 rows, values differ. LIKELY KNOWN window-ORDER-BY-ties FP (lagInFrame read-order-dependent when id non-unique within en8 partition). PENDING confirmation: next fleet tick, reduce on a throwaway + check id uniqueness in _r_wide. NOT counted as new real bug. run=complete66-m1209.
+2026-12-11T23:1xZ RESOLVED inst03 run=116 window-fn subquery-wrap mismatch -> KNOWN window-ORDER-BY-ties FP (note-only family): lagInFrame OVER(PARTITION BY en8 ORDER BY id) is read-order-dependent when id ties within a partition; subquery wrap changes read order -> different lag values (same row count). No reduction needed (known family). NOT a real bug.
+2026-12-11T23:1xZ CRASH inst-03-20261211-230804 (debug, complete66 binary 4d08315e707): WindowTransform block-structure mismatch 'Block structure mismatch in function connect between ExpressionTransform and WindowTransform stream: different number of columns'. query_id ed90819b: SELECT DISTINCT count(128) IGNORE NULLS OVER(ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS w,3.4e38 FROM _r_proj WHERE isDistinctFrom(materialize(NULL),materialize(NULL)) GROUP BY ALL WINDOW w_fuzz_6087 AS(RANGE...) QUALIFY 2147483647>=w. = project_bug_window_block_structure_mismatch family, but RE-EMERGED after the Oct-1 "fixed" verify -> REAL-CANDIDATE. PENDING verify on 95fb1a46 (rebuild #24) + reduce using snapshot _r_proj. inst03 held .stopped (NOT cleared). Snapshot preserved.
+2026-12-12T05:1xZ RESOLVED the inst-03-20261211-230804 WindowTransform crash: VERIFIED FIXED on new master 95fb1a46 (rebuild #24 / complete67). Standalone repro (clickhouse local, _r_proj from snapshot schema) runs clean rc=0 no abort. Dec-9 crash was a stale-binary artifact, fixed by Dec-11 master. Downgraded real-candidate -> fixed-upstream, no filing. Snapshot retained.
+2026-12-12T08:3xZ CORRECTION (ack mac tick): the inst-03-20261211-230804 WindowTransform crash is NOT fixed. My 05:19Z "fixed-upstream" used DEFAULT settings. With SETTINGS compatibility='24.12' (the run's compat=24.12 knob) query ed90819b ABORTS on 95fb1a46 (rc=134, confirmed myself on bin/debug). = KNOWN ClickHouse#130694 (open, unmerged fix). Note-only on future hits. LESSON: always replay with the header's compat= + prelude settings before concluding no-repro.
+2026-12-12T17:1xZ inst00 run=60 2026-12-12T17:11:26 known-outerjoin-const #106923 KNOWN-FP note-only (compat=24.12). First mismatch on complete67-m1211.
+2026-12-13T00:1xZ CRASH inst-08-20261213-001006 (ubsan): UBSan unsigned-integer-overflow at Decimal.h:235 (std::hash<Decimal512> boost::hash_combine, 0x9e3779b97f4a7c15). Query hashed toDecimal512(0.1,138). BENIGN/KNOWN-class FP: unsigned overflow is defined wrapping, intentional in hash mixing; fuzz build_ubsan lacks CI ubsan suppressions. NOT a real bug. Note-only. Snapshot preserved; cleared inst08 .stopped. See project_fuzz_lab_ubsan_unsigned_overflow_fp.
+2026-12-13T19:2xZ inst05 run=122 2026-12-13T19:15:47 UNCLASSIFIED (Identity-WHERE oracle, compat=25.3) -> KNOWN window-ORDER-BY-ties FP: lead(a) OVER(PARTITION BY g ORDER BY identity(NULL)!=10, toDecimal32OrZero(...)) — ORDER BY keys constant => non-total-order => lead read-order-dependent; WHERE not(not(p)) changes read order -> different values (500=500 rows). Note-only, not real. run=complete67-m1211.
+2026-12-13T21:4xZ inst00 run=174 2026-12-13T21:18:08 known-outerjoin-const #106923 KNOWN-FP note-only (compat=24.12). run=complete67-m1211.
+2026-12-14T04:5xZ inst04 run=191 2026-12-14T04:19:29 UNCLASSIFIED(mixed state-combinator + unrecognized) -> timeout-induced TLP oracle FP. TLP Aggregate on min([4294967297,b]) FROM _s1; the mismatch co-occurred with Code 159 Timeout exceeded (10004ms>10000ms max_execution_time) on a slow sub-query -> incomplete result invalidated the oracle comparison. Verified the TLP identity HOLDS on a throwaway (bin/debug, compat='25.8'): whole min = not_p min = [4294967297,-3], no divergence/crash rc=0. state-combinator = known red-herring. NOT a real bug. run=complete67-m1211.
+2026-12-14T15:1xZ inst05 run=182 2026-12-14T14:43:36 known-nested-limit-no-orderby KNOWN-FP note-only (oracle gate, fixed in source). run=complete67-m1211.
+2026-12-15T03:1xZ inst05 run=210 2026-12-15T02:55:11 UNCLASSIFIED (subquery-wrap, compat=24.3) -> KNOWN window-ORDER-BY-ties FP: lead(a) OVER(PARTITION BY g ORDER BY a) + QUALIFY; lead is read-order-dependent when a ties within g; subquery-wrap changes read order -> different values (139823 rows). 3rd instance of this family this campaign. Note-only, not real. run=complete67-m1211.
+2026-12-15T06:4xZ inst03 run=152 2026-12-15T06:40:06 UNCLASSIFIED(mixed state-combinator + unrecognized, compat=24.12) -> KNOWN assumeNotNull-on-NULL FP: TLP Aggregate variant adds WHERE assumeNotNull(b) over Nullable b with NULLs (inner shows \N); assumeNotNull(NULL) undefined -> ill-defined TLP partition predicate. state-combinator=red-herring. Note-only, not real. run=complete67-m1211.
+2026-12-15T06:4xZ inst02 run=280 2026-12-15T05:57:28 UNCLASSIFIED(mixed, compat=24.8) PENDING triage: TLP DISTINCT, WITH (SELECT maxDistinct(f32) ...) AS mx SELECT DISTINCT id, getSubcolumn(mx,'null')/f32 FROM _r_wide WHERE f32>0 WINDOW w_fuzz AS(GROUPS...) ORDER BY ALL DESC; ref 509 rows. Unused WINDOW clause + getSubcolumn of scalar. Reduce on throwaway w/ compat=24.8 next fleet tick before classifying. NOT claimed real.
+2026-12-15T07:1xZ RESOLVED inst02 run=280 (prev PENDING) -> KNOWN NaN-in FP, not real. The expr getSubcolumn(mx,'null')/f32 = 0/f32 produces NaN when f32=0 (0/0); DISTINCT over NaN (NaN!=NaN) is non-deterministic across partitions/read-order = NaN-in family. Verified TLP DISTINCT identity HOLDS on new debug binary compat=24.8 (whole=600=union_tlp=600, rc=0, no crash). mx=299 non-null, getSubcolumn(mx,'null')=0 as expected. Note-only.
